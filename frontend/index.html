@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTrade — Professional Trading Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ====================================================
+     TICKER BAR
+     ==================================================== -->
+    <div id="ticker-bar">
+        <div class="ticker-inner" id="ticker-inner"></div>
+    </div>
+
+    <!-- ====================================================
+     TOPBAR
+     ==================================================== -->
+    <div id="topbar">
+        <div class="topbar-logo">
+            <div class="logo-icon">₿</div>
+            <div>
+                <div class="logo-text">CryptoTrade</div>
+                <div class="logo-version">v4.2 OS</div>
+            </div>
+        </div>
+
+        <div class="topbar-search">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="global-search" placeholder="Search coins, strategies..." />
+        </div>
+
+        <div class="topbar-right">
+            <button class="btn-live"><span class="dot-live"></span>LIVE</button>
+            <button class="btn-paper" onclick="navigate('paper-trading')">PAPER</button>
+            <button class="btn-filter">FILTER</button>
+            <div class="btn-connected"><span class="dot-live"></span>Connected</div>
+            <button class="theme-toggle" id="themeToggle">☀️</button>
+            <button class="btn-ghost btn-sm" id="logoutBtn" style="margin-left:6px">Logout</button>
+        </div>
+    </div>
+
+    <!-- ====================================================
+     APP LAYOUT
+     ==================================================== -->
+    <div id="app">
+
+        <!-- SIDEBAR -->
+        <nav id="sidebar">
+            <div class="nav-section">
+                <div class="nav-item active" data-nav="dashboard" onclick="navigate('dashboard')">
+                    <span class="nav-icon">⊞</span> Dashboard
+                </div>
+                <div class="nav-item" data-nav="markets" onclick="navigate('markets')">
+                    <span class="nav-icon">📈</span> Markets
+                </div>
+                <div class="nav-item" data-nav="research" onclick="navigate('research')">
+                    <span class="nav-icon">🔬</span> Research
+                </div>
+                <div class="nav-item" data-nav="strategies" onclick="navigate('strategies')">
+                    <span class="nav-icon">⚡</span> Strategies
+                </div>
+                <div class="nav-item" data-nav="trade" onclick="navigate('trade')">
+                    <span class="nav-icon">◈</span> Trade
+                </div>
+                <div class="nav-item" data-nav="portfolio" onclick="navigate('portfolio')">
+                    <span class="nav-icon">🏦</span> Portfolio
+                </div>
+                <div class="nav-item" data-nav="copilot" onclick="navigate('copilot')">
+                    <span class="nav-icon">🤖</span> AI Copilot
+                </div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">More</div>
+                <div class="nav-item" data-nav="scanner" onclick="navigate('scanner')">
+                    <span class="nav-icon">⊙</span> Scanner
+                </div>
+                <div class="nav-item" data-nav="backtesting" onclick="navigate('backtesting')">
+                    <span class="nav-icon">⏮</span> Backtesting
+                </div>
+                <div class="nav-item" data-nav="paper-trading" onclick="navigate('paper-trading')">
+                    <span class="nav-icon">📋</span> Paper Trading
+                </div>
+                <div class="nav-item" data-nav="alerts" onclick="navigate('alerts')">
+                    <span class="nav-icon">🔔</span> Alerts
+                    <span class="nav-badge red">6</span>
+                </div>
+                <div class="nav-item" data-nav="blockchain" onclick="navigate('blockchain')">
+                    <span class="nav-icon">⛓</span> Blockchain Hub
+                </div>
+                <div class="nav-item" data-nav="enterprise" onclick="navigate('enterprise')">
+                    <span class="nav-icon">🏢</span> Enterprise
+                </div>
+                <div class="nav-item" data-nav="exchange" onclick="navigate('exchange')">
+                    <span class="nav-icon">🔑</span> Exchange
+                    <span class="nav-badge" id="exchange-nav-badge" style="display:none">Live</span>
+                </div>
+                <div class="nav-item" data-nav="admin" onclick="navigate('admin')">
+                    <span class="nav-icon">🛡</span> Admin Panel
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-user-avatar">AC</div>
+                <div class="user-info">
+                    <div class="name" id="sidebar-user-name">Alex Chen</div>
+                    <div class="role">Pro Trader</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main id="main">
+
+            <!-- ================================================
+         PAGE: DASHBOARD
+         ================================================ -->
+            <div class="page active" id="page-dashboard">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Balance</div>
+                        <div class="stat-value">$118,420</div>
+                        <div class="stat-change up">▲ +$12,563 today</div>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Today's P&L</div>
+                        <div class="stat-value">+$2,847</div>
+                        <div class="stat-change up">▲ +2.46% vs yesterday</div>
+                        <span class="stat-icon">📈</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Monthly P&L</div>
+                        <div class="stat-value">+$18,240</div>
+                        <div class="stat-change up">▲ +18.3% this month</div>
+                        <span class="stat-icon">📊</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Win Rate</div>
+                        <div class="stat-value">73.4%</div>
+                        <div class="stat-change up">▲ Last 30 days</div>
+                        <span class="stat-icon">🎯</span>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid-2-1" style="margin-bottom:12px">
+                    <!-- Portfolio Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Portfolio Performance</span>
+                            <div class="chart-controls">
+                                <button class="chart-btn" onclick="setDashPeriod('1D',this)">1D</button>
+                                <button class="chart-btn" onclick="setDashPeriod('1W',this)">1W</button>
+                                <button class="chart-btn" onclick="setDashPeriod('1M',this)">1M</button>
+                                <button class="chart-btn active" onclick="setDashPeriod('3M',this)">3M</button>
+                                <button class="chart-btn" onclick="setDashPeriod('1Y',this)">1Y</button>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="height:180px">
+                            <canvas id="portfolioChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- AI Market Summary -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">AI Market Summary</span>
+                            <span class="ai-badge"><span class="ai-dot"></span>AI</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                            <div>
+                                <div class="flex-between mb-8">
+                                    <span style="font-size:11px;font-weight:600">BTC</span>
+                                    <span class="badge badge-buy">Bullish</span>
+                                </div>
+                                <div class="market-bar">
+                                    <div class="market-bar-fill"
+                                        style="width:78%;background:var(--positive);height:6px;border-radius:3px"></div>
+                                    <div class="market-bar-fill"
+                                        style="width:22%;background:var(--bg-elevated);height:6px;border-radius:3px">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8">
+                                    <span style="font-size:11px;font-weight:600">ETH</span>
+                                    <span class="badge badge-neutral">Neutral</span>
+                                </div>
+                                <div class="market-bar">
+                                    <div class="market-bar-fill"
+                                        style="width:52%;background:var(--neutral);height:6px;border-radius:3px"></div>
+                                    <div class="market-bar-fill"
+                                        style="width:48%;background:var(--bg-elevated);height:6px;border-radius:3px">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8">
+                                    <span style="font-size:11px;font-weight:600">SOL</span>
+                                    <span class="badge badge-buy">Buy</span>
+                                </div>
+                                <div class="market-bar">
+                                    <div class="market-bar-fill"
+                                        style="width:64%;background:var(--positive);height:6px;border-radius:3px"></div>
+                                    <div class="market-bar-fill"
+                                        style="width:36%;background:var(--bg-elevated);height:6px;border-radius:3px">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8">
+                                    <span style="font-size:11px;font-weight:600">BNB</span>
+                                    <span class="badge badge-sell">Bearish</span>
+                                </div>
+                                <div class="market-bar">
+                                    <div class="market-bar-fill"
+                                        style="width:35%;background:var(--negative);height:6px;border-radius:3px"></div>
+                                    <div class="market-bar-fill"
+                                        style="width:65%;background:var(--bg-elevated);height:6px;border-radius:3px">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ai-insight" style="margin-top:10px">
+                            <strong>AI Insight:</strong> Market printing bullish divergence on BTC 4H. Accumulation
+                            phase detected. Consider increasing BTC position by 5%.
+                        </div>
+                        <div class="risk-alert" style="margin-top:8px">
+                            <div class="risk-alert-title">⚠ High Risk Alert</div>
+                            Portfolio concentration too elevated. Consider hedging.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="grid-3">
+                    <!-- Market Snapshot -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Market Snapshot</span>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Coin</th>
+                                    <th>Price</th>
+                                    <th>24H</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="coin-cell">
+                                            <div class="coin-icon"
+                                                style="background:rgba(247,147,26,0.2);color:#f7931a">₿</div>BTC
+                                        </div>
+                                    </td>
+                                    <td class="text-mono">$67,842</td>
+                                    <td class="text-mono text-negative">-0.15%</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="coin-cell">
+                                            <div class="coin-icon"
+                                                style="background:rgba(98,126,234,0.2);color:#627eea">⬡</div>ETH
+                                        </div>
+                                    </td>
+                                    <td class="text-mono">$3,521</td>
+                                    <td class="text-mono text-positive">+0.33%</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="coin-cell">
+                                            <div class="coin-icon"
+                                                style="background:rgba(20,241,149,0.2);color:#14f195">◎</div>SOL
+                                        </div>
+                                    </td>
+                                    <td class="text-mono">$182.40</td>
+                                    <td class="text-mono text-negative">-0.67%</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="coin-cell">
+                                            <div class="coin-icon"
+                                                style="background:rgba(240,185,11,0.2);color:#f0b90b">Ⓑ</div>BNB
+                                        </div>
+                                    </td>
+                                    <td class="text-mono">$412.68</td>
+                                    <td class="text-mono text-positive">+0.55%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Active Strategies -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Active Strategies</span>
+                            <span class="badge badge-live">4 RUNNING</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:7px">
+                            <div class="flex-between"
+                                style="padding:7px;background:var(--bg-elevated);border-radius:6px;border:1px solid var(--border)">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">RSI Momentum</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">BTC/USDT · 48 trades</div>
+                                </div>
+                                <span class="text-positive fw-700 text-mono">+$8,436</span>
+                            </div>
+                            <div class="flex-between"
+                                style="padding:7px;background:var(--bg-elevated);border-radius:6px;border:1px solid var(--border)">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">EMA Crossover</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">ETH/USDT · 83 trades</div>
+                                </div>
+                                <span class="text-positive fw-700 text-mono">+$3,264</span>
+                            </div>
+                            <div class="flex-between"
+                                style="padding:7px;background:var(--bg-elevated);border-radius:6px;border:1px solid rgba(255,68,102,0.25)">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">Breakout Hunt</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">SOL/USDT · 29 trades</div>
+                                </div>
+                                <span class="text-negative fw-700 text-mono">-$470</span>
+                            </div>
+                            <div class="flex-between"
+                                style="padding:7px;background:var(--bg-elevated);border-radius:6px;border:1px solid var(--border)">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">Grid Bot BNB</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">BNB/USDT · 444 trades</div>
+                                </div>
+                                <span class="text-positive fw-700 text-mono">+$1,842</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Trades -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Recent Trades</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px">
+                            <div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)">
+                                <div><span class="pos-side long">BUY</span><span
+                                        style="font-size:12px;font-weight:600;margin-left:7px">BTC/USDT</span></div>
+                                <div style="text-align:right">
+                                    <div class="text-positive text-mono" style="font-size:12px">+$538</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">+0.8%</div>
+                                </div>
+                            </div>
+                            <div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)">
+                                <div><span class="pos-side long">BUY</span><span
+                                        style="font-size:12px;font-weight:600;margin-left:7px">ETH/USDT</span></div>
+                                <div style="text-align:right">
+                                    <div class="text-positive text-mono" style="font-size:12px">+$487</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">+1.38%</div>
+                                </div>
+                            </div>
+                            <div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)">
+                                <div><span class="pos-side long">BUY</span><span
+                                        style="font-size:12px;font-weight:600;margin-left:7px">SOL/USDT</span></div>
+                                <div style="text-align:right">
+                                    <div class="text-positive text-mono" style="font-size:12px">+$841</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">+2.06%</div>
+                                </div>
+                            </div>
+                            <div class="flex-between" style="padding:6px 0">
+                                <div><span class="pos-side short">SELL</span><span
+                                        style="font-size:12px;font-weight:600;margin-left:7px">BNB/USDT</span></div>
+                                <div style="text-align:right">
+                                    <div class="text-negative text-mono" style="font-size:12px">-$62</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">-0.7%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Alerts Bar -->
+                <div class="card mt-12" style="margin-top:12px">
+                    <div class="card-header">
+                        <span class="card-title">Recent Alerts</span>
+                        <button class="btn btn-ghost btn-sm" onclick="navigate('alerts')">View All</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+                        <div
+                            style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:8px">
+                            <div style="font-size:10px;color:var(--text-muted)">6m ago</div>
+                            <div style="font-size:12px;margin-top:3px">Whale moved 1,248 BTC to Binance</div>
+                        </div>
+                        <div
+                            style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:8px">
+                            <div style="font-size:10px;color:var(--text-muted)">10m ago</div>
+                            <div style="font-size:12px;margin-top:3px">RSI oversold on ETH 4H chart</div>
+                        </div>
+                        <div
+                            style="background:var(--bg-elevated);border:1px solid rgba(255,68,102,0.25);border-radius:6px;padding:8px">
+                            <div style="font-size:10px;color:var(--negative)">21m ago ⚠</div>
+                            <div style="font-size:12px;margin-top:3px">Portfolio drawdown approaching 8% limit</div>
+                        </div>
+                        <div
+                            style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:8px">
+                            <div style="font-size:10px;color:var(--text-muted)">41m ago</div>
+                            <div style="font-size:12px;margin-top:3px">BTC social sentiment turned bullish (76%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: MARKETS
+         ================================================ -->
+            <div class="page" id="page-markets">
+                <div class="grid-1-2" style="height:calc(100vh - 130px)">
+                    <!-- Watchlist -->
+                    <div class="card" style="overflow-y:auto">
+                        <div class="card-header">
+                            <span class="card-title">Watchlist</span>
+                        </div>
+                        <div id="watchlist">
+                            <div class="watchlist-item" onclick="setMarketPair('BTC/USDT')">
+                                <div>
+                                    <div class="wl-name">BTC <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">Bitcoin</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-btc" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$67,842</div>
+                                    <div class="wl-change text-positive">+0.33%</div>
+                                </div>
+                            </div>
+                            <div class="watchlist-item" onclick="setMarketPair('ETH/USDT')">
+                                <div>
+                                    <div class="wl-name">ETH <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">Ethereum</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-eth" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$3,521</div>
+                                    <div class="wl-change text-positive">+0.33%</div>
+                                </div>
+                            </div>
+                            <div class="watchlist-item" onclick="setMarketPair('SOL/USDT')">
+                                <div>
+                                    <div class="wl-name">SOL <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">Solana</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-sol" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$182.40</div>
+                                    <div class="wl-change text-negative">-0.67%</div>
+                                </div>
+                            </div>
+                            <div class="watchlist-item" onclick="setMarketPair('BNB/USDT')">
+                                <div>
+                                    <div class="wl-name">BNB <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">BNB</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-bnb" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$412.68</div>
+                                    <div class="wl-change text-positive">+0.55%</div>
+                                </div>
+                            </div>
+                            <div class="watchlist-item" onclick="setMarketPair('XRP/USDT')">
+                                <div>
+                                    <div class="wl-name">XRP <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">Ripple</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-xrp" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$0.6042</div>
+                                    <div class="wl-change text-negative">-1.40%</div>
+                                </div>
+                            </div>
+                            <div class="watchlist-item" onclick="setMarketPair('ADA/USDT')">
+                                <div>
+                                    <div class="wl-name">ADA <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">Cardano</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-ada" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$0.4021</div>
+                                    <div class="wl-change text-positive">+1.45%</div>
+                                </div>
+                            </div>
+                            <div class="watchlist-item" onclick="setMarketPair('DOGE/USDT')">
+                                <div>
+                                    <div class="wl-name">DOGE <span
+                                            style="color:var(--text-muted);font-size:10px">/USDT</span></div>
+                                    <div class="wl-sub">Dogecoin</div>
+                                </div>
+                                <canvas class="mini-chart" id="wl-spark-doge" width="70" height="28"></canvas>
+                                <div>
+                                    <div class="wl-price">$0.1124</div>
+                                    <div class="wl-change text-positive">+2.11%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart + Orderbook -->
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                        <div class="card" style="flex:1">
+                            <div class="card-header">
+                                <div>
+                                    <span style="font-family:var(--font-display);font-size:18px">BTC/USDT</span>
+                                    <span class="text-positive text-mono" style="margin-left:10px">$67,842.50</span>
+                                    <span class="text-negative text-mono"
+                                        style="font-size:12px;margin-left:6px">-0.15%</span>
+                                    <span class="text-muted" style="font-size:11px;margin-left:12px">Vol: $38.2B</span>
+                                    <span class="text-muted" style="font-size:11px;margin-left:8px">Funding:
+                                        +0.01%</span>
+                                </div>
+                                <div style="display:flex;gap:4px">
+                                    <button class="chart-btn market-period-btn active" data-period="1H"
+                                        onclick="setMarketPeriod('1H')">1H</button>
+                                    <button class="chart-btn market-period-btn" data-period="4H"
+                                        onclick="setMarketPeriod('4H')">4H</button>
+                                    <button class="chart-btn market-period-btn" data-period="1D"
+                                        onclick="setMarketPeriod('1D')">1D</button>
+                                    <button class="chart-btn market-period-btn" data-period="1W"
+                                        onclick="setMarketPeriod('1W')">1W</button>
+                                    <button class="chart-btn market-period-btn" data-period="1M"
+                                        onclick="setMarketPeriod('1M')">1M</button>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height:320px">
+                                <canvas id="marketPriceChart"></canvas>
+                            </div>
+                            <!-- Indicators bar -->
+                            <div
+                                style="display:flex;gap:12px;padding-top:10px;border-top:1px solid var(--border);margin-top:10px;font-size:11px">
+                                <div class="tabs" style="border:none;margin:0;gap:6px">
+                                    <span class="tab active" style="padding:3px 8px">Indicators</span>
+                                    <span class="tab" style="padding:3px 8px"
+                                        onclick="showToast('Smart Money', 'Institutional flow analysis', '💰')">Smart
+                                        Money</span>
+                                    <span class="tab" style="padding:3px 8px"
+                                        onclick="showToast('Sentiment', 'Social & derivatives data', '💬')">Sentiment</span>
+                                    <span class="tab" style="padding:3px 8px"
+                                        onclick="showToast('On-Chain', 'Blockchain analytics', '⛓')">On-Chain</span>
+                                    <span class="tab" style="padding:3px 8px"
+                                        onclick="showToast('AI Analysis', 'AI-powered insights loaded', '🤖')">AI
+                                        Analysis</span>
+                                </div>
+                                <div style="display:flex;gap:12px;align-items:center;margin-left:auto">
+                                    <span class="text-muted">RSI(14): <span class="text-mono">58.2</span></span>
+                                    <span class="text-muted">MACD: <span
+                                            class="text-positive text-mono">+145</span></span>
+                                    <span class="text-muted">BB: <span class="text-mono">Mid Band</span></span>
+                                    <span class="text-muted">ATR: <span class="text-mono">$942</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Orderbook -->
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Orderbook</span>
+                                <div style="font-size:10px;color:var(--text-muted)">Depth: 0.1%</div>
+                            </div>
+                            <div
+                                style="display:grid;grid-template-columns:1fr 1fr 1fr;font-size:9px;color:var(--text-muted);padding:0 0 4px;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:4px">
+                                <span>Price (USDT)</span><span style="text-align:right">Amount</span><span
+                                    style="text-align:right">Total</span>
+                            </div>
+                            <div id="orderbook-asks" style="max-height:120px;overflow:hidden"></div>
+                            <div style="text-align:center;padding:5px 0;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--accent-cyan);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:4px 0"
+                                id="ob-spread">$67,842.50</div>
+                            <div id="orderbook-bids" style="max-height:120px;overflow:hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: RESEARCH
+         ================================================ -->
+            <div class="page" id="page-research">
+                <div class="page-header">
+                    <h1 class="page-title">Research Terminal</h1>
+                    <div class="flex gap-8">
+                        <select class="input-field" style="width:160px"
+                            onchange="showToast('Pair Changed', this.value, '📊')">
+                            <option>BTC/USDT</option>
+                            <option>ETH/USDT</option>
+                            <option>SOL/USDT</option>
+                        </select>
+                        <span class="btn-live"><span class="dot-live"></span>LIVE</span>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <span class="tab active research-tab" data-rtabid="technical"
+                        onclick="document.querySelectorAll('.research-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Technical
+                        Analysis</span>
+                    <span class="tab research-tab" data-rtabid="quant"
+                        onclick="document.querySelectorAll('.research-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');showToast('Quant Research', 'Loading quantitative models', '🧮')">Quant
+                        Research</span>
+                    <span class="tab research-tab"
+                        onclick="showToast('Market Regimes', 'Bull/Bear detection loaded', '📊')">Market Regimes</span>
+                    <span class="tab research-tab"
+                        onclick="showToast('Sentiment', 'Social sentiment analysis', '💬')">Sentiment</span>
+                    <span class="tab research-tab"
+                        onclick="showToast('On-Chain', 'Blockchain data loaded', '⛓')">On-Chain</span>
+                    <span class="tab research-tab"
+                        onclick="showToast('Microstructure', 'Market microstructure data', '🔬')">Microstructure</span>
+                </div>
+
+                <div class="grid-2-1">
+                    <!-- Signal Summary -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Signal Summary — BTC/USDT</span>
+                            <span class="badge badge-ai">AI Enhanced</span>
+                        </div>
+                        <div>
+                            <div class="signal-row"><span class="signal-name">RSI (14)</span><span
+                                    class="signal-val">58.2</span><span class="badge badge-neutral">Neutral</span></div>
+                            <div class="signal-row"><span class="signal-name">EMA 20/50</span><span
+                                    class="signal-val">Bullish</span><span class="badge badge-buy">BUY</span></div>
+                            <div class="signal-row"><span class="signal-name">MACD</span><span
+                                    class="signal-val">+145</span><span class="badge badge-buy">BUY</span></div>
+                            <div class="signal-row"><span class="signal-name">VWAP</span><span
+                                    class="signal-val">$67,189</span><span class="badge badge-buy">Above</span></div>
+                            <div class="signal-row"><span class="signal-name">ADX</span><span
+                                    class="signal-val">38.4</span><span class="badge badge-strong-trend">Strong
+                                    Trend</span></div>
+                            <div class="signal-row"><span class="signal-name">ATR (14)</span><span
+                                    class="signal-val">$942</span><span class="badge badge-neutral">Normal</span></div>
+                            <div class="signal-row"><span class="signal-name">Bollinger</span><span
+                                    class="signal-val">Mid Band</span><span class="badge badge-neutral">Neutral</span>
+                            </div>
+                            <div class="signal-row"><span class="signal-name">Stochastic</span><span
+                                    class="signal-val">73.4</span><span class="badge badge-neutral">Neutral</span></div>
+                            <div class="signal-row"><span class="signal-name">SuperTrend</span><span
+                                    class="signal-val">Bullish</span><span class="badge badge-buy">BUY</span></div>
+                            <div class="signal-row"><span class="signal-name">Ichimoku</span><span
+                                    class="signal-val">Above Cloud</span><span class="badge badge-buy">BUY</span></div>
+                        </div>
+                        <div class="signal-box">
+                            <div class="signal-label">Quant Signal</div>
+                            <div class="signal-main">STRONG BUY</div>
+                            <div class="signal-desc">67% indicators bullish</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">RSI (14) — BTC/USDT</span>
+                                <span class="text-mono" style="font-size:11px;color:var(--accent-cyan)">58.2</span>
+                            </div>
+                            <div class="chart-container" style="height:140px">
+                                <canvas id="rsiChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">MACD — BTC/USDT</span>
+                                <span class="text-mono text-positive" style="font-size:11px">+145</span>
+                            </div>
+                            <div class="chart-container" style="height:140px">
+                                <canvas id="macdChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: STRATEGIES
+         ================================================ -->
+            <div class="page" id="page-strategies">
+                <div class="page-header">
+                    <h1 class="page-title">Strategy Center</h1>
+                    <div class="flex gap-8">
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="showToast('Marketplace', 'Browse community strategies', '🏪')">Marketplace</button>
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="showToast('Builder', 'Strategy builder loaded', '🔧')">Builder</button>
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="showToast('All Strategies', 'Viewing all strategies', '📋')">All
+                            Strategies</button>
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="showToast('Backtests', 'Loading backtests', '⏮')">Backtests</button>
+                        <button class="btn btn-primary"
+                            onclick="showToast('New Strategy', 'Strategy builder opened', '⚡')">+ New Strategy</button>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <span class="tab active">My Strategies</span>
+                    <span class="tab"
+                        onclick="showToast('Marketplace', 'Community strategies', '🏪')">Marketplace</span>
+                    <span class="tab" onclick="showToast('Builder', 'Visual strategy builder', '🔧')">Builder</span>
+                    <span class="tab" onclick="showToast('All Strategies', '10,000+ strategies available', '📋')">All
+                        Strategies</span>
+                    <span class="tab" onclick="navigate('backtesting')">Backtests</span>
+                </div>
+
+                <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:12px;color:var(--text-muted)">4 active strategies</span>
+                    <select class="input-field" style="width:140px;font-size:11px"
+                        onchange="showToast('Sort', 'Sorted by '+this.value, '↕')">
+                        <option>Sort by P&L</option>
+                        <option>Sort by Win Rate</option>
+                        <option>Sort by Trades</option>
+                    </select>
+                </div>
+
+                <div id="strategies-list"></div>
+            </div>
+
+            <!-- ================================================
+         PAGE: TRADE
+         ================================================ -->
+            <div class="page" id="page-trade">
+                <div class="grid-2-1" style="height:calc(100vh - 130px)">
+                    <!-- Chart -->
+                    <div class="card" style="display:flex;flex-direction:column">
+                        <div class="card-header">
+                            <div style="display:flex;gap:8px;align-items:center">
+                                <button class="chart-btn active" id="trade-tab-active"
+                                    onclick="showToast('Pair', 'BTC/USDT selected', '₿')">BTC/USDT</button>
+                                <button class="chart-btn"
+                                    onclick="showToast('Pair', 'ETH/USDT selected', '⬡');this.textContent='ETH/USDT';document.getElementById('trade-tab-active').textContent='ETH/USDT'">ETH/USDT</button>
+                                <button class="chart-btn"
+                                    onclick="showToast('Pair', 'SOL/USDT selected', '◎')">SOL/USDT</button>
+                                <button class="chart-btn"
+                                    onclick="showToast('Pair', 'BNB/USDT selected', 'Ⓑ')">BNB/USDT</button>
+                            </div>
+                            <div class="flex gap-8">
+                                <span
+                                    style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--text-primary)"
+                                    id="trade-price">$67,842.50</span>
+                                <span class="text-negative text-mono">-0.35%</span>
+                                <span class="text-muted" style="font-size:11px">$28.48</span>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="flex:1;min-height:300px">
+                            <canvas id="tradeChart"></canvas>
+                        </div>
+
+                        <div class="card ladder-builder-card">
+  <div class="card-header">
+    <h3>Multi-Level Buy Builder</h3>
+  </div>
+
+  <div class="ladder-capital">
+    <label>Total Capital</label>
+    <input
+      type="number"
+      id="ladderCapital"
+      class="input-field"
+      placeholder="Enter total capital"
+    >
+  </div>
+
+  <div id="ladderLevels"></div>
+
+  <div class="ladder-actions">
+    <button class="btn btn-secondary" id="addLevelBtn">
+      + Add Level
+    </button>
+
+    <button class="btn btn-primary" id="saveLadderBtn">
+      Save Ladder
+    </button>
+  </div>
+</div>
+
+                        <!-- Positions -->
+                        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+                            <div class="tabs" style="margin-bottom:8px">
+                                <span class="tab active">Positions (3)</span>
+                                <span class="tab" onclick="showToast('Orders', 'Open orders: 2', '📋')">Orders
+                                    (2)</span>
+                                <span class="tab"
+                                    onclick="showToast('History', 'Trade history loaded', '📜')">History</span>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pair</th>
+                                        <th>Side</th>
+                                        <th>Size</th>
+                                        <th>Entry</th>
+                                        <th>Current</th>
+                                        <th>P&L</th>
+                                        <th>Liq. Price</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="positions-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Order Panel -->
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <!-- Live trading status banner -->
+                        <div id="trade-live-banner" class="card" style="padding:10px 12px;font-size:11px;cursor:pointer" onclick="navigate('exchange')">
+                            Checking exchange connection…
+                        </div>
+
+                        <!-- Buy/Sell buttons -->
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                            <button class="btn btn-success" style="padding:10px;font-size:13px;justify-content:center"
+                                onclick="placeTrade('buy')">BUY</button>
+                            <button class="btn btn-danger" style="padding:10px;font-size:13px;justify-content:center"
+                                onclick="placeTrade('sell')">SELL</button>
+                        </div>
+
+                        <!-- Order Type -->
+                        <div class="card">
+                            <div style="display:flex;gap:4px;margin-bottom:12px">
+                                <button class="chart-btn active trade-type-btn"
+                                    onclick="setTradeType(this,'Market')">Market</button>
+                                <button class="chart-btn trade-type-btn"
+                                    onclick="setTradeType(this,'Limit')">Limit</button>
+                                <button class="chart-btn trade-type-btn"
+                                    onclick="setTradeType(this,'Stop')">Stop</button>
+                                <button class="chart-btn trade-type-btn" onclick="setTradeType(this,'OCO')">OCO</button>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Amount (BTC)</label>
+                                <input type="number" class="input-field" id="trade-amount" value="0.1" min="0"
+                                    step="0.001">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Limit Price</label>
+                                <input type="number" class="input-field" id="trade-limit-price" value="67500">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Take Profit</label>
+                                <input type="number" class="input-field" value="71000">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Stop Loss</label>
+                                <input type="number" class="input-field" value="65000">
+                            </div>
+
+                            <!-- Risk Summary -->
+                            <div
+                                style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:12px">
+                                <div class="flex-between mb-8"><span class="text-muted"
+                                        style="font-size:11px">Total</span><span class="text-mono">$6,784.25</span>
+                                </div>
+                                <div class="flex-between mb-8"><span class="text-muted"
+                                        style="font-size:11px">Risk</span><span
+                                        class="text-negative text-mono">4.35%</span></div>
+                                <div class="flex-between"><span class="text-muted" style="font-size:11px">Fee
+                                        (0.04%)</span><span class="text-mono">$2.71</span></div>
+                            </div>
+
+                            <div style="font-size:11px;color:var(--negative);margin-bottom:10px">⚠ Risk: 4.5% of account
+                            </div>
+
+                            <button class="btn btn-success" style="width:100%;justify-content:center;padding:10px"
+                                onclick="placeTrade('buy')">BUY BTC/USDT</button>
+                            <div style="font-size:11px;text-align:center;color:var(--text-muted);margin-top:6px">
+                                Available: $42,648.00 USDT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: PORTFOLIO
+         ================================================ -->
+            <div class="page" id="page-portfolio">
+                <div class="page-header">
+                    <h1 class="page-title">Portfolio</h1>
+                    <button class="btn btn-primary"
+                        onclick="showToast('Export', 'Generating portfolio report...', '📄')">Export Report</button>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Value</div>
+                        <div class="stat-value">$118,420</div>
+                        <div class="stat-change up">▲ +10.6% all time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Invested</div>
+                        <div class="stat-value">$85,000</div>
+                        <div class="stat-change up">▲ $33,420 profit</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Best Performer</div>
+                        <div class="stat-value text-positive">BTC +39%</div>
+                        <div class="stat-change up">▲ 0.42 BTC held</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Portfolio Beta</div>
+                        <div class="stat-value">0.82</div>
+                        <div class="stat-change">Lower than market</div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:12px">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Open Positions</span>
+                            <span class="badge badge-live">${state?.positions?.length || 3} OPEN</span>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Pair</th>
+                                    <th>Side</th>
+                                    <th>Size</th>
+                                    <th>Entry</th>
+                                    <th>Current</th>
+                                    <th>P&L</th>
+                                    <th>Liq.</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody class="positions-table"></tbody>
+                        </table>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Asset Allocation</span></div>
+                        <div style="display:flex;flex-direction:column;gap:10px">
+                            <div>
+                                <div class="flex-between mb-8"><span style="font-size:12px">BTC</span><span
+                                        class="text-mono">48.2% — $57,050</span></div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width:48.2%;background:var(--accent-orange)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8"><span style="font-size:12px">ETH</span><span
+                                        class="text-mono">22.1% — $26,191</span></div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width:22.1%;background:var(--accent-purple)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8"><span style="font-size:12px">SOL</span><span
+                                        class="text-mono">14.8% — $17,526</span></div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width:14.8%;background:var(--positive)"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8"><span style="font-size:12px">BNB</span><span
+                                        class="text-mono">8.2% — $9,710</span></div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width:8.2%;background:var(--neutral)"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex-between mb-8"><span style="font-size:12px">USDT (Cash)</span><span
+                                        class="text-mono">6.7% — $7,943</span></div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width:6.7%;background:var(--accent-cyan)"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: AI COPILOT
+         ================================================ -->
+            <div class="page" id="page-copilot">
+                <div style="display:grid;grid-template-columns:220px 1fr;gap:12px;height:calc(100vh - 130px)">
+                    <!-- Sidebar -->
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <!-- AI Info -->
+                        <div class="card">
+                            <div class="flex gap-8 mb-12">
+                                <div
+                                    style="width:36px;height:36px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
+                                    🤖</div>
+                                <div>
+                                    <div style="font-size:13px;font-weight:700">AI Copilot</div>
+                                    <div class="ai-badge" style="margin-top:4px"><span class="ai-dot"></span>Connected
+                                        to all data sources</div>
+                                </div>
+                            </div>
+
+                            <div class="card-title mb-8">AI CONTEXT</div>
+                            <div style="display:flex;flex-direction:column;gap:6px">
+                                <div
+                                    style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:7px">
+                                    <div style="font-size:10px;color:var(--text-muted)">Portfolio</div>
+                                    <div class="text-accent fw-700">$265,420</div>
+                                </div>
+                                <div
+                                    style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:7px">
+                                    <div style="font-size:10px;color:var(--text-muted)">Open Trades</div>
+                                    <div class="text-accent fw-700">3 positions</div>
+                                </div>
+                                <div
+                                    style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:7px">
+                                    <div style="font-size:10px;color:var(--text-muted)">Strategies</div>
+                                    <div class="text-accent fw-700">4 active</div>
+                                </div>
+                                <div
+                                    style="background:var(--bg-elevated);border:1px solid rgba(255,215,0,0.2);border-radius:6px;padding:7px">
+                                    <div style="font-size:10px;color:var(--text-muted)">Market Regime</div>
+                                    <div class="text-neutral fw-700">Accumulation</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title mb-8">DATA SOURCES</div>
+                            <div style="display:flex;flex-direction:column;gap:4px;font-size:11px">
+                                <div class="text-positive">● Portfolio Data</div>
+                                <div class="text-positive">● Market Feeds</div>
+                                <div class="text-positive">● On-Chain Analytics</div>
+                                <div class="text-positive">● Sentiment Engine</div>
+                                <div class="text-positive">● Strategy Results</div>
+                                <div class="text-positive">● News & Social</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title mb-8">QUICK PROMPTS</div>
+                            <div style="display:flex;flex-direction:column;gap:4px">
+                                <div class="quick-prompt" onclick="useQuickPrompt('Why is BTC falling right now?')">Why
+                                    is BTC falling right now?</div>
+                                <div class="quick-prompt" onclick="useQuickPrompt('Analyze my portfolio risk')">Analyze
+                                    my portfolio risk</div>
+                                <div class="quick-prompt" onclick="useQuickPrompt('Best strategy for today?')">Best
+                                    strategy for today?</div>
+                                <div class="quick-prompt" onclick="useQuickPrompt('Compare BTC and ETH outlook')">
+                                    Compare BTC and ETH outlook</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Area -->
+                    <div class="card" style="display:flex;flex-direction:column;overflow:hidden;padding:0">
+                        <div id="chat-messages" class="chat-messages" style="flex:1;overflow-y:auto">
+                        </div>
+                        <div class="quick-prompts" style="border-top:1px solid var(--border)">
+                            <button class="quick-prompt" onclick="useQuickPrompt('Who is BTC bullish right now?')">Who
+                                is BTC bullish right now?</button>
+                            <button class="quick-prompt" onclick="useQuickPrompt('Analyze my portfolio risk')">Analyze
+                                my portfolio risk</button>
+                            <button class="quick-prompt" onclick="useQuickPrompt('Best strategy for today?')">Best
+                                strategy for today?</button>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" class="chat-input" id="copilot-input"
+                                placeholder="Ask anything about markets, strategies, portfolio...">
+                            <button class="btn btn-primary" onclick="sendChatMessage()">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: SCANNER
+         ================================================ -->
+            <div class="page" id="page-scanner">
+                <div class="page-header">
+                    <h1 class="page-title">Market Scanner</h1>
+                    <button class="btn btn-primary" id="scan-btn" onclick="runScanner()">⟳ Run Scan</button>
+                </div>
+
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">
+                    Last scan: 1 min ago — Scanning 400+ pairs
+                </div>
+
+                <!-- Scanner Tabs -->
+                <div style="display:flex;gap:6px;margin-bottom:14px">
+                    <button class="chart-btn active" onclick="showToast('RSI Scanner', 'Showing RSI signals', '📊')">📊
+                        RSI Scanner</button>
+                    <button class="chart-btn" onclick="showToast('Breakout', 'Scanning for breakouts', '⬆')">↗
+                        Breakout</button>
+                    <button class="chart-btn" onclick="showToast('Volume', 'Volume spike scanner', '📦')">📦
+                        Volume</button>
+                    <button class="chart-btn" onclick="showToast('ML Scanner', 'AI-powered signals', '🤖')">🤖 ML
+                        Scanner</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">RSI Scanner Results</span>
+                        <span style="font-size:11px;color:var(--text-muted)">5 signals found</span>
+                    </div>
+                    <div class="scanner-row scanner-header" style="background:transparent">
+                        <span>Pair</span><span>RSI</span><span>Signal</span><span>Confidence</span><span>Price</span><span>24H</span><span>Action</span>
+                    </div>
+                    <div id="scanner-tbody"></div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: BACKTESTING
+         ================================================ -->
+            <div class="page" id="page-backtesting">
+                <div class="page-header">
+                    <h1 class="page-title">Backtesting Lab</h1>
+                    <button class="btn btn-ghost btn-sm"
+                        onclick="showToast('Export Results', 'Generating backtest report PDF...', '📄')">↗ Export
+                        Results</button>
+                </div>
+
+                <!-- Config -->
+                <div class="card" style="margin-bottom:12px">
+                    <div class="card-title" style="margin-bottom:12px">Backtest Configuration</div>
+                    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end">
+                        <div>
+                            <label class="input-label">Strategy</label>
+                            <select class="input-field">
+                                <option>RSI Momentum Pro</option>
+                                <option>EMA Crossover v2</option>
+                                <option>Grid Bot BNB</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="input-label">Asset</label>
+                            <select class="input-field">
+                                <option>BTC/USDT</option>
+                                <option>ETH/USDT</option>
+                                <option>SOL/USDT</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="input-label">Timeframe</label>
+                            <select class="input-field">
+                                <option>1H</option>
+                                <option>4H</option>
+                                <option>1D</option>
+                                <option>1W</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="input-label">Start Date</label>
+                            <input type="date" class="input-field" value="2024-01-01">
+                        </div>
+                        <div>
+                            <label class="input-label">End Date</label>
+                            <input type="date" class="input-field" value="2024-12-31">
+                        </div>
+                        <div>
+                            <label class="input-label">Initial Capital</label>
+                            <input type="number" class="input-field" value="10000">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top:12px" id="backtest-btn" onclick="runBacktest()">▶
+                        Run Backtest</button>
+                </div>
+
+                <!-- Results Metrics -->
+                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Return</div>
+                        <div class="stat-value text-positive" id="bt-return">+142.6%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Sharpe Ratio</div>
+                        <div class="stat-value" id="bt-sharpe">2.14</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Sortino</div>
+                        <div class="stat-value" id="bt-sortino">3.42</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Calmar</div>
+                        <div class="stat-value" id="bt-calmar">4.28</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Max Drawdown</div>
+                        <div class="stat-value text-negative" id="bt-maxdd">-12.4%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Win Rate</div>
+                        <div class="stat-value text-accent" id="bt-winrate">68.4%</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid-2-1" style="margin-bottom:12px">
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Equity Curve vs Benchmark</span></div>
+                        <div class="chart-container" style="height:220px"><canvas id="equityChart"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Monthly Returns</span></div>
+                        <div class="chart-container" style="height:220px"><canvas id="monthlyReturns"></canvas></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Drawdown Curve</span></div>
+                    <div class="chart-container" style="height:120px"><canvas id="drawdownChart"></canvas></div>
+                </div>
+
+                <div class="card mt-12" style="margin-top:12px">
+                    <div class="card-header">
+                        <span class="card-title">Trade Log (284 trades)</span>
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="showToast('Export', 'Trade log exported as CSV', '📊')">Export CSV</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Side</th>
+                                <th>Entry</th>
+                                <th>Exit</th>
+                                <th>P&L</th>
+                                <th>Return</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>284</td>
+                                <td class="text-mono">2024-12-28</td>
+                                <td><span class="pos-side long">BUY</span></td>
+                                <td class="text-mono">$64,200</td>
+                                <td class="text-mono">$67,842</td>
+                                <td class="text-positive text-mono">+$364.20</td>
+                                <td class="text-positive">+5.67%</td>
+                                <td>3d 4h</td>
+                            </tr>
+                            <tr>
+                                <td>283</td>
+                                <td class="text-mono">2024-12-21</td>
+                                <td><span class="pos-side short">SELL</span></td>
+                                <td class="text-mono">$69,400</td>
+                                <td class="text-mono">$66,100</td>
+                                <td class="text-positive text-mono">+$330.00</td>
+                                <td class="text-positive">+4.75%</td>
+                                <td>1d 12h</td>
+                            </tr>
+                            <tr>
+                                <td>282</td>
+                                <td class="text-mono">2024-12-15</td>
+                                <td><span class="pos-side long">BUY</span></td>
+                                <td class="text-mono">$65,800</td>
+                                <td class="text-mono">$65,100</td>
+                                <td class="text-negative text-mono">-$70.00</td>
+                                <td class="text-negative">-1.06%</td>
+                                <td>6h</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: PAPER TRADING
+         ================================================ -->
+            <div class="page" id="page-paper-trading">
+                <div class="page-header">
+                    <h1 class="page-title">Paper Trading</h1>
+                    <div class="flex gap-8">
+                        <span style="font-size:12px;color:var(--text-muted)">Paper Balance: <strong
+                                class="text-accent">$100,000.00</strong></span>
+                        <span style="font-size:12px;color:var(--positive)">Paper P&L: <strong>+$15,388</strong></span>
+                        <button class="btn btn-ghost btn-sm"
+                            onclick="showToast('Account Reset', 'Paper trading account reset to $100,000', '🔄')">Reset
+                            Account</button>
+                    </div>
+                </div>
+
+                <div class="paper-banner">
+                    📋 <strong>PAPER TRADING MODE</strong> — All trades are simulated. No real money at risk.
+                </div>
+
+                <div class="grid-2-1" style="margin-bottom:12px">
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display:flex;gap:4px">
+                                <button class="chart-btn active"
+                                    onclick="showToast('Pair', 'BTC/USDT', '₿')">BTC/USDT</button>
+                                <button class="chart-btn" onclick="showToast('Pair', 'ETH/USDT', '⬡')">ETH/USDT</button>
+                                <button class="chart-btn" onclick="showToast('Pair', 'SOL/USDT', '◎')">SOL/USDT</button>
+                                <button class="chart-btn" onclick="showToast('Pair', 'BNB/USDT', 'Ⓑ')">BNB/USDT</button>
+                            </div>
+                            <span class="text-mono" style="font-size:15px;font-weight:700">$67,842.50</span>
+                        </div>
+                        <div class="chart-container" style="height:280px"><canvas id="paperChart"></canvas></div>
+                        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+                            <div class="tabs" style="margin-bottom:8px">
+                                <span class="tab active">Positions (3)</span>
+                                <span class="tab">Orders (2)</span>
+                                <span class="tab">History</span>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pair</th>
+                                        <th>Side</th>
+                                        <th>Size</th>
+                                        <th>Entry</th>
+                                        <th>Current</th>
+                                        <th>P&L</th>
+                                        <th>Liq.</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="positions-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Paper Order Panel -->
+                    <div class="card">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+                            <button class="btn btn-success" style="padding:10px;justify-content:center"
+                                onclick="showToast('Paper BUY', '0.1 BTC bought (paper)', '🟢')">BUY</button>
+                            <button class="btn btn-danger" style="padding:10px;justify-content:center"
+                                onclick="showToast('Paper SELL', '0.1 BTC sold (paper)', '🔴')">SELL</button>
+                        </div>
+                        <div style="display:flex;gap:4px;margin-bottom:12px">
+                            <button class="chart-btn active">Market</button>
+                            <button class="chart-btn">Limit</button>
+                            <button class="chart-btn">Stop</button>
+                            <button class="chart-btn">OCO</button>
+                        </div>
+                        <div class="input-group"><label class="input-label">Amount (BTC)</label><input type="number"
+                                class="input-field" value="0.1"></div>
+                        <div class="input-group"><label class="input-label">Take Profit</label><input type="number"
+                                class="input-field" value="71000"></div>
+                        <div class="input-group"><label class="input-label">Stop Loss</label><input type="number"
+                                class="input-field" value="65000"></div>
+                        <div
+                            style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:12px">
+                            <div class="flex-between mb-8"><span class="text-muted fs-11">Total</span><span
+                                    class="text-mono">$6,784.25</span></div>
+                            <div class="flex-between mb-8"><span class="text-muted fs-11">Risk</span><span
+                                    class="text-negative text-mono">4.35%</span></div>
+                            <div class="flex-between"><span class="text-muted fs-11">Fee (0.04%)</span><span
+                                    class="text-mono">$2.71</span></div>
+                        </div>
+                        <button class="btn btn-success" style="width:100%;justify-content:center;padding:10px"
+                            onclick="showToast('Paper Trade', 'Paper BUY executed: 0.1 BTC', '📋')">BUY BTC/USDT
+                            (PAPER)</button>
+                        <div style="font-size:11px;text-align:center;color:var(--text-muted);margin-top:6px">Available:
+                            $42,048.00 USDT (Paper)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+         PAGE: ALERTS
+         ================================================ -->
+            <div class="page" id="page-alerts">
+                <div class="page-header">
+                    <h1 class="page-title">Alert Center</h1>
+                    <button class="btn btn-primary" onclick="createAlert()">+ Create Alert</button>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px">24 alerts · 4 active watchers
+                </div>
+
+                <div class="grid-2-1">
+                    <!-- Alert Categories -->
+                    <div>
+                        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+                            <button class="chart-btn active" onclick="filterAlerts('all',this)">All Alerts <span
+                                    class="nav-badge" style="margin-left:4px">24</span></button>
+                            <button class="chart-btn" onclick="filterAlerts('price',this)">Price</button>
+                            <button class="chart-btn" onclick="filterAlerts('rsi',this)">RSI</button>
+                            <button class="chart-btn" onclick="filterAlerts('whale',this)">Whale</button>
+                            <button class="chart-btn" onclick="filterAlerts('sentiment',this)">Sentiment</button>
+                            <button class="chart-btn" onclick="filterAlerts('risk',this)">Risk</button>
+                            <button class="chart-btn" onclick="filterAlerts('strategy',this)">Strategy</button>
+                        </div>
+                        <div id="alerts-list"></div>
+                    </div>
+
+                    <!-- Create Alert Panel -->
+                    <div class="card" style="align-self:start">
+                        <div class="card-header"><span class="card-title">Create Alert</span></div>
+                        <div class="input-group">
+                            <label class="input-label">Asset</label>
+                            <select class="input-field" id="alert-asset">
+                                <option>BTC/USDT</option>
+                                <option>ETH/USDT</option>
+                                <option>SOL/USDT</option>
+                                <option>XRP/USDT</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Condition</label>
+                            <select class="input-field" id="alert-condition">
+                                <option>Price Above</option>
+                                <option>Price Below</option>
+                                <option>RSI Overbought</option>
+                                <option>RSI Oversold</option>
+                                <option>Volume Spike</option>
+                                <option>Whale Movement</option>
+                                <option>Sentiment Shift</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Value</label>
+                            <input type="number" class="input-field" value="70000" placeholder="Enter trigger value">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notification</label>
+                            <div style="display:flex;gap:6px;margin-top:4px">
+                                <button class="chart-btn active" onclick="this.classList.toggle('active')">📱
+                                    App</button>
+                                <button class="chart-btn" onclick="this.classList.toggle('active')">📧 Email</button>
+                                <button class="chart-btn" onclick="this.classList.toggle('active')">💬 Telegram</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px"
+                            onclick="createAlert()">Create Alert</button>
+
+                        <hr class="divider">
+                        <div class="card-title mb-8">ACTIVE WATCHERS</div>
+                        <div>
+                            <div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">BTC/USDT</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">Price > $70,000</div>
+                                </div>
+                                <div class="flex gap-6"><span class="text-positive" style="font-size:11px">●
+                                        Watching</span><button class="icon-btn"
+                                        onclick="showToast('Alert Deleted','BTC alert removed','🗑️')">✕</button></div>
+                            </div>
+                            <div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">ETH/USDT</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">RSI > 75 on 1H</div>
+                                </div>
+                                <div class="flex gap-6"><span class="text-positive" style="font-size:11px">●
+                                        Watching</span><button class="icon-btn"
+                                        onclick="showToast('Alert Deleted','ETH alert removed','🗑️')">✕</button></div>
+                            </div>
+                            <div class="flex-between" style="padding:6px 0">
+                                <div>
+                                    <div style="font-size:12px;font-weight:600">SOL/USDT</div>
+                                    <div style="font-size:10px;color:var(--text-muted)">Price < $170</div>
+                                    </div>
+                                    <div class="flex gap-6"><span class="text-positive" style="font-size:11px">●
+                                            Watching</span><button class="icon-btn"
+                                            onclick="showToast('Alert Deleted','SOL alert removed','🗑️')">✕</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================
+         PAGE: BLOCKCHAIN HUB
+         ================================================ -->
+                <div class="page" id="page-blockchain">
+                    <div class="page-header">
+                        <h1 class="page-title">Blockchain Hub</h1>
+                        <button class="btn btn-ghost btn-sm" id="connect-wallet-btn" onclick="connectWallet()">Connect
+                            Wallet</button>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px">On-chain strategy registry,
+                        governance & trade verification</div>
+
+                    <!-- Chain Stats -->
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+                        <div class="chain-stat">
+                            <div class="chain-stat-value text-accent">6 Chains</div>
+                            <div class="chain-stat-label">Supported</div>
+                        </div>
+                        <div class="chain-stat">
+                            <div class="chain-stat-value">SYNC</div>
+                            <div class="chain-stat-label">Balances</div>
+                        </div>
+                        <div class="chain-stat">
+                            <div class="chain-stat-value">286,401,843</div>
+                            <div class="chain-stat-label">Block Height</div>
+                        </div>
+                        <div class="chain-stat">
+                            <div class="chain-stat-value">2,041</div>
+                            <div class="chain-stat-label">TPS</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-1">
+                        <!-- Strategy Registry -->
+                        <div>
+                            <div class="card" style="margin-bottom:12px">
+                                <div class="card-header">
+                                    <span class="card-title">⛓ Strategy Registry</span>
+                                    <button class="btn btn-primary btn-sm"
+                                        onclick="showToast('Register Strategy', 'Opening on-chain registration...', '⛓')">Register
+                                        On-Chain</button>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:8px">
+                                    <div
+                                        style="padding:10px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px">
+                                        <div class="flex-between">
+                                            <div>
+                                                <div style="font-size:12px;font-weight:600">RSI Momentum Pro</div>
+                                                <div style="font-size:10px;color:var(--text-muted)">40 NFT copies · 284
+                                                    NFT trades</div>
+                                            </div>
+                                            <div class="text-positive fw-700 text-mono">+$42.8%</div>
+                                            <button class="btn btn-ghost btn-sm"
+                                                onclick="showToast('View On-Chain', 'Opening blockchain explorer', '🔍')">View</button>
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="padding:10px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px">
+                                        <div class="flex-between">
+                                            <div>
+                                                <div style="font-size:12px;font-weight:600">EMA Crossover v2</div>
+                                                <div style="font-size:10px;color:var(--text-muted)">36 NFT copies · 84
+                                                    NFT trades</div>
+                                            </div>
+                                            <div class="text-positive fw-700 text-mono">+$4.7%</div>
+                                            <button class="btn btn-ghost btn-sm"
+                                                onclick="showToast('View On-Chain', 'Opening blockchain explorer', '🔍')">View</button>
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="padding:10px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px">
+                                        <div class="flex-between">
+                                            <div>
+                                                <div style="font-size:12px;font-weight:600">Grid Bot System</div>
+                                                <div style="font-size:10px;color:var(--text-muted)">Info LC · 82.4%
+                                                </div>
+                                            </div>
+                                            <div class="text-positive fw-700 text-mono">+$2.1%</div>
+                                            <button class="btn btn-ghost btn-sm"
+                                                onclick="showToast('View On-Chain', 'Opening blockchain explorer', '🔍')">View</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DAO Governance -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <span class="card-title">⚖ DAO Governance</span>
+                                    <span style="font-size:11px;color:var(--text-muted)">Your voting power: 4,294
+                                        CTR</span>
+                                </div>
+
+                                <div class="dao-proposal">
+                                    <div class="dao-proposal-header">
+                                        <div>
+                                            <span style="font-size:10px;color:var(--text-muted)">CTR-041</span>
+                                            <div style="font-size:12px;font-weight:600;margin-top:2px">Add Kraken DEX
+                                                Integration</div>
+                                        </div>
+                                        <span class="badge badge-live">Active</span>
+                                    </div>
+                                    <div
+                                        style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;font-size:11px">
+                                        <div class="text-positive">705 For</div>
+                                        <div class="text-negative">104 Against</div>
+                                    </div>
+                                    <div class="vote-bar">
+                                        <div class="vote-fill" style="width:87%;transition:width 0.8s ease"
+                                            id="vote-bar-041"></div>
+                                    </div>
+                                    <div style="margin-top:8px;display:flex;gap:6px">
+                                        <button class="btn btn-success btn-sm" onclick="voteProposal('041','for')">Vote
+                                            For</button>
+                                        <button class="btn btn-danger btn-sm"
+                                            onclick="voteProposal('041','against')">Vote Against</button>
+                                        <span
+                                            style="font-size:10px;color:var(--text-muted);margin-left:auto;align-self:center">Ends:
+                                            2 days</span>
+                                    </div>
+                                </div>
+
+                                <div class="dao-proposal">
+                                    <div class="dao-proposal-header">
+                                        <div>
+                                            <span style="font-size:10px;color:var(--text-muted)">CTR-040</span>
+                                            <div style="font-size:12px;font-weight:600;margin-top:2px">Reduce platform
+                                                fee to 0.02%</div>
+                                        </div>
+                                        <span class="badge badge-neutral">Passed</span>
+                                    </div>
+                                    <div class="vote-bar">
+                                        <div class="vote-fill" style="width:78%"></div>
+                                    </div>
+                                    <div style="margin-top:6px;font-size:11px;color:var(--text-muted)">705 For · 104
+                                        Against</div>
+                                </div>
+
+                                <div class="dao-proposal">
+                                    <div class="dao-proposal-header">
+                                        <div>
+                                            <span style="font-size:10px;color:var(--text-muted)">CTR-039</span>
+                                            <div style="font-size:12px;font-weight:600;margin-top:2px">Launch community
+                                                strategy fund</div>
+                                        </div>
+                                        <span class="badge badge-neutral">Passed</span>
+                                    </div>
+                                    <div class="vote-bar">
+                                        <div class="vote-fill" style="width:92%"></div>
+                                    </div>
+                                    <div style="margin-top:6px;font-size:11px;color:var(--text-muted)">705 For · 68
+                                        Against · Ends Closed</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- On-chain stats sidebar -->
+                        <div style="display:flex;flex-direction:column;gap:10px">
+                            <div class="card">
+                                <div class="card-title mb-12">ON-CHAIN STRATEGIES</div>
+                                <div class="flex-between mb-8"><span class="text-muted fs-11">Total
+                                        Strategies</span><span class="fw-700">287</span></div>
+                                <div class="flex-between mb-8"><span class="text-muted fs-11">Verified
+                                        Trades</span><span class="fw-700">48,420</span></div>
+                                <div class="flex-between mb-8"><span class="text-muted fs-11">DAO Token
+                                        Holders</span><span class="fw-700">8,421</span></div>
+                                <div class="flex-between"><span class="text-muted fs-11">Smart Contracts</span><span
+                                        class="fw-700">12</span></div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title mb-12">WALLET</div>
+                                <div
+                                    style="background:var(--bg-elevated);border:1px dashed var(--border-strong);border-radius:8px;padding:20px;text-align:center">
+                                    <div style="font-size:24px;margin-bottom:8px">🔗</div>
+                                    <div style="font-size:12px;color:var(--text-muted)">Connect your wallet to access
+                                        on-chain features</div>
+                                    <button class="btn btn-primary" style="margin-top:12px;justify-content:center"
+                                        onclick="connectWallet()">Connect Wallet</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================
+         PAGE: ENTERPRISE
+         ================================================ -->
+                <div class="page" id="page-enterprise">
+                    <div class="page-header">
+                        <h1 class="page-title">Enterprise Hub</h1>
+                        <span style="font-size:12px;color:var(--text-muted)">Build APIs, large-scale solutions, and
+                            custom AI models</span>
+                    </div>
+
+                    <!-- Enterprise Stats -->
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+                        <div class="stat-card">
+                            <div class="stat-label">Enterprise Clients</div>
+                            <div class="stat-value">48</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">API Calls (Monthly)</div>
+                            <div class="stat-value">2/M</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Enterprise Revenue</div>
+                            <div class="stat-value">$284K/mo</div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing -->
+                    <div class="grid-3" style="margin-bottom:16px">
+                        <div class="pricing-card">
+                            <div class="pricing-name">Research API</div>
+                            <div class="pricing-price">$999<span class="pricing-period">/mo</span></div>
+                            <div class="pricing-features">
+                                <div class="pricing-feature">Market data API</div>
+                                <div class="pricing-feature">Sentiment API</div>
+                                <div class="pricing-feature">Research Reports</div>
+                                <div class="pricing-feature">10M API calls/mo</div>
+                                <div class="pricing-feature">Email Support</div>
+                            </div>
+                            <button class="btn btn-ghost" style="width:100%;justify-content:center"
+                                onclick="showToast('Get Started', 'Opening Research API signup', '🚀')">Get
+                                Started</button>
+                        </div>
+
+                        <div class="pricing-card featured">
+                            <div class="pricing-featured-badge">MOST POPULAR</div>
+                            <div class="pricing-name">Enterprise</div>
+                            <div class="pricing-price">$4,999<span class="pricing-period">/mo</span></div>
+                            <div class="pricing-features">
+                                <div class="pricing-feature">All Research API features</div>
+                                <div class="pricing-feature">Execution API</div>
+                                <div class="pricing-feature">Strategy API</div>
+                                <div class="pricing-feature">On-chain API</div>
+                                <div class="pricing-feature">50M API calls/mo</div>
+                                <div class="pricing-feature">White Label Option</div>
+                                <div class="pricing-feature">Dedicated Support</div>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%;justify-content:center"
+                                onclick="showToast('Get Started', 'Opening Enterprise signup', '🏢')">Get
+                                Started</button>
+                        </div>
+
+                        <div class="pricing-card">
+                            <div class="pricing-name">Enterprise Pro</div>
+                            <div class="pricing-price text-accent">Custom</div>
+                            <div class="pricing-features">
+                                <div class="pricing-feature">All Enterprise features</div>
+                                <div class="pricing-feature">Custom AI Models</div>
+                                <div class="pricing-feature">Unlimited API calls</div>
+                                <div class="pricing-feature">Custom Integrations</div>
+                                <div class="pricing-feature">24/7 Support</div>
+                                <div class="pricing-feature">SLA Guarantee</div>
+                            </div>
+                            <button class="btn btn-ghost" style="width:100%;justify-content:center"
+                                onclick="showToast('Contact Sales', 'A sales rep will reach out shortly', '📞')">Contact
+                                Sales</button>
+                        </div>
+                    </div>
+
+                    <!-- API Reference -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">⚡ API Reference</span>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="showToast('API Key', 'New API key generated: ct_live_...', '🔑')">Generate API
+                                Key</button>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                            <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                                onclick="showToast('API Docs', 'Opening market data documentation', '📖')">
+                                <span class="badge badge-buy" style="font-size:10px;padding:2px 6px">GET</span>
+                                <span class="text-mono" style="font-size:12px">/api/v1/market-data/{symbol}</span>
+                                <span style="font-size:11px;color:var(--text-muted);margin-left:auto">Real-time market
+                                    data · 0.2ms</span>
+                            </div>
+                            <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                                onclick="showToast('API Docs', 'Opening research documentation', '📖')">
+                                <span class="badge badge-buy" style="font-size:10px;padding:2px 6px">GET</span>
+                                <span class="text-mono" style="font-size:12px">/api/v1/research/{symbol}</span>
+                                <span style="font-size:11px;color:var(--text-muted);margin-left:auto">AI research
+                                    reports · 284/day</span>
+                            </div>
+                            <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                                onclick="showToast('API Docs', 'Opening strategy execution docs', '📖')">
+                                <span class="badge badge-sell" style="font-size:10px;padding:2px 6px">POST</span>
+                                <span class="text-mono" style="font-size:12px">/api/v1/strategies/execute</span>
+                                <span style="font-size:11px;color:var(--text-muted);margin-left:auto">Execute strategies
+                                    · 8.4k/day</span>
+                            </div>
+                            <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                                onclick="showToast('API Docs', 'Opening sentiment API docs', '📖')">
+                                <span class="badge badge-buy" style="font-size:10px;padding:2px 6px">GET</span>
+                                <span class="text-mono" style="font-size:12px">/api/v1/sentiment/{symbol}</span>
+                                <span style="font-size:11px;color:var(--text-muted);margin-left:auto">Sentiment analysis
+                                    · 480/day</span>
+                            </div>
+                            <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                                onclick="showToast('API Docs', 'Opening on-chain analytics docs', '📖')">
+                                <span class="badge badge-buy" style="font-size:10px;padding:2px 6px">GET</span>
+                                <span class="text-mono" style="font-size:12px">/api/v1/onchain/analytics/{coin}</span>
+                                <span style="font-size:11px;color:var(--text-muted);margin-left:auto">On-chain analytics
+                                    · 180/day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================
+         PAGE: EXCHANGE (connect a real exchange account for live trading)
+         ================================================ -->
+                <div class="page" id="page-exchange">
+                    <div class="page-header">
+                        <h1 class="page-title">Exchange Connection</h1>
+                        <span class="badge" id="exchange-status-badge">● Not Connected</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px">
+                        Connect your own exchange account so <strong>live</strong> mode orders placed on the Trade
+                        page are executed for real via your account. Your API key/secret are encrypted at rest and
+                        never leave your account. <strong>Paper trading</strong> never touches a real exchange.
+                    </div>
+
+                    <div class="grid-2" style="align-items:start">
+                        <div class="card">
+                            <div class="card-header"><span class="card-title">Connect Exchange</span></div>
+
+                            <div id="exchange-connected-view" style="display:none">
+                                <div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--border)">
+                                    <div>
+                                        <div style="font-size:13px;font-weight:600" id="exchange-connected-name">—</div>
+                                        <div style="font-size:11px;color:var(--text-muted)" id="exchange-connected-mode">—</div>
+                                    </div>
+                                    <button class="btn" onclick="disconnectExchange()">Disconnect</button>
+                                </div>
+
+                                <div class="input-group" style="margin-top:14px">
+                                    <label class="input-label">Live Trading</label>
+                                    <div class="flex-between">
+                                        <span style="font-size:12px;color:var(--text-muted)">
+                                            When enabled, <strong>live</strong> mode orders on the Trade page place
+                                            REAL orders on your connected exchange account.
+                                        </span>
+                                        <label class="switch" style="flex-shrink:0">
+                                            <input type="checkbox" id="live-trading-toggle" onchange="toggleLiveTrading(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <hr class="divider">
+                                <div class="card-title mb-8">ACCOUNT BALANCE</div>
+                                <div id="exchange-balance-list" style="font-size:12px;color:var(--text-muted)">
+                                    Loading balance…
+                                </div>
+                                <button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="loadExchangeBalance()">Refresh Balance</button>
+                            </div>
+
+                            <div id="exchange-connect-form">
+                                <div class="input-group">
+                                    <label class="input-label">Exchange</label>
+                                    <select class="input-field" id="exchange-select">
+                                        <option value="binance">Binance</option>
+                                        <option value="kraken">Kraken</option>
+                                        <option value="coinbase">Coinbase</option>
+                                        <option value="bybit">Bybit</option>
+                                        <option value="kucoin">KuCoin</option>
+                                        <option value="okx">OKX</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">API Key</label>
+                                    <input type="text" class="input-field" id="exchange-api-key" placeholder="Your exchange API key" autocomplete="off">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">API Secret</label>
+                                    <input type="password" class="input-field" id="exchange-api-secret" placeholder="Your exchange API secret" autocomplete="off">
+                                </div>
+                                <div class="input-group" id="exchange-passphrase-group" style="display:none">
+                                    <label class="input-label">Passphrase</label>
+                                    <input type="password" class="input-field" id="exchange-passphrase" placeholder="Required by some exchanges (e.g. OKX)" autocomplete="off">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">Mode</label>
+                                    <div style="display:flex;gap:6px;margin-top:4px">
+                                        <button type="button" class="chart-btn active" id="testnet-btn" onclick="setTestnetMode(true)">🧪 Testnet / Sandbox</button>
+                                        <button type="button" class="chart-btn" id="mainnet-btn" onclick="setTestnetMode(false)">⚠️ Real Funds</button>
+                                    </div>
+                                    <div style="font-size:11px;color:var(--text-muted);margin-top:6px">
+                                        Start with testnet/sandbox keys to verify everything works before connecting
+                                        a real-funds account.
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" id="connect-exchange-btn" onclick="connectExchange()">Connect Exchange</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header"><span class="card-title">How This Works</span></div>
+                            <div style="font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:10px">
+                                <div><strong style="color:var(--text)">1. Create API keys on your exchange.</strong>
+                                    Log in to your exchange account and generate an API key with
+                                    <em>trading</em> permission. Do <strong>not</strong> enable withdrawal
+                                    permission — this app never needs it.</div>
+                                <div><strong style="color:var(--text)">2. Connect here.</strong>
+                                    Your key/secret are validated directly against the exchange and then stored
+                                    encrypted (never in plaintext) on the backend.</div>
+                                <div><strong style="color:var(--text)">3. Enable live trading.</strong>
+                                    This is a separate, explicit switch — connecting alone does not let the app
+                                    place real orders.</div>
+                                <div><strong style="color:var(--text)">4. Trade.</strong>
+                                    On the Trade page, orders placed in <strong>Paper</strong> mode always stay
+                                    simulated. Orders placed in <strong>Live</strong> mode are executed for real
+                                    on your exchange once live trading is enabled — otherwise they fall back to
+                                    a local simulation so you can still explore the UI safely.</div>
+                                <hr class="divider">
+                                <div style="font-size:11px">
+                                    Market prices shown across the app are pulled from your selected exchange's
+                                    public price feed (no API key required for that part) — see
+                                    <span id="market-data-source-label">market data status</span> in the top bar.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================
+         PAGE: ADMIN PANEL
+         ================================================ -->
+                <div class="page" id="page-admin">
+                    <div class="page-header">
+                        <h1 class="page-title">Admin Panel</h1>
+                        <span class="badge badge-critical" style="font-size:11px">🔒 Restricted Access — Authorized
+                            Personnel Only</span>
+                    </div>
+
+                    <!-- Admin Metrics -->
+                    <div class="stats-grid" style="margin-bottom:14px">
+                        <div class="metric-card">
+                            <div class="metric-label">Total Users</div>
+                            <div class="metric-value">4,284</div>
+                            <div class="metric-trend text-positive">▲ +82 this week</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Monthly Revenue</div>
+                            <div class="metric-value">$184,248</div>
+                            <div class="metric-trend text-positive">▲ +24.6% MoM</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Active Strategies</div>
+                            <div class="metric-value">8,421</div>
+                            <div class="metric-trend text-positive">Running now</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Total Trades</div>
+                            <div class="metric-value">1.2M</div>
+                            <div class="metric-trend text-muted">All time</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-1" style="margin-bottom:12px">
+                        <div class="card">
+                            <div class="card-header"><span class="card-title">Revenue & User Growth</span></div>
+                            <div class="chart-container" style="height:200px"><canvas id="adminRevenueChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><span class="card-title">Subscription Plans</span></div>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <div>
+                                    <div class="flex-between mb-8"><span style="font-size:12px">Basic</span><span
+                                            class="text-mono">3,640 · $82K</span></div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:65%;background:var(--accent-cyan)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex-between mb-8"><span style="font-size:12px">Pro</span><span
+                                            class="text-mono">414 · $96,000</span></div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:44%;background:var(--positive)"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex-between mb-8"><span style="font-size:12px">Enterprise</span><span
+                                            class="text-mono">111 · $11,000</span></div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:12%;background:var(--accent-purple)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Users -->
+                    <div class="card" style="margin-bottom:12px">
+                        <div class="card-header">
+                            <span class="card-title">Recent Users</span>
+                            <input type="text" class="input-field" style="width:200px;font-size:11px"
+                                placeholder="Search users...">
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Plan</th>
+                                    <th>Joined</th>
+                                    <th>Trades</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-600">Alex Chen</td>
+                                    <td class="text-mono" style="font-size:11px">alex@example.com</td>
+                                    <td><span class="badge badge-buy">Pro</span></td>
+                                    <td class="text-mono" style="font-size:11px">2024-07-15</td>
+                                    <td class="text-mono">442</td>
+                                    <td><span class="text-positive">● active</span></td>
+                                    <td style="display:flex;gap:4px">
+                                        <button class="btn btn-ghost btn-sm"
+                                            onclick="viewUser('Alex Chen')">View</button>
+                                        <button class="btn btn-danger btn-sm"
+                                            onclick="suspendUser('Alex Chen')">Suspend</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-600">Sarah Kim</td>
+                                    <td class="text-mono" style="font-size:11px">sarah@example.com</td>
+                                    <td><span class="badge badge-strong-trend">Enterprise</span></td>
+                                    <td class="text-mono" style="font-size:11px">2024-07-28</td>
+                                    <td class="text-mono">2,991</td>
+                                    <td><span class="text-positive">● active</span></td>
+                                    <td style="display:flex;gap:4px">
+                                        <button class="btn btn-ghost btn-sm"
+                                            onclick="viewUser('Sarah Kim')">View</button>
+                                        <button class="btn btn-danger btn-sm"
+                                            onclick="suspendUser('Sarah Kim')">Suspend</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-600">Mike Torres</td>
+                                    <td class="text-mono" style="font-size:11px">mike@example.com</td>
+                                    <td><span class="badge badge-neutral">Basic</span></td>
+                                    <td class="text-mono" style="font-size:11px">2024-08-12</td>
+                                    <td class="text-mono">124</td>
+                                    <td><span class="text-positive">● active</span></td>
+                                    <td style="display:flex;gap:4px">
+                                        <button class="btn btn-ghost btn-sm"
+                                            onclick="viewUser('Mike Torres')">View</button>
+                                        <button class="btn btn-danger btn-sm"
+                                            onclick="suspendUser('Mike Torres')">Suspend</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-600">Emma Davis</td>
+                                    <td class="text-mono" style="font-size:11px">emma@example.com</td>
+                                    <td><span class="badge badge-buy">Pro</span></td>
+                                    <td class="text-mono" style="font-size:11px">2024-09-15</td>
+                                    <td class="text-mono">544</td>
+                                    <td><span class="text-negative">● suspended</span></td>
+                                    <td style="display:flex;gap:4px">
+                                        <button class="btn btn-ghost btn-sm"
+                                            onclick="viewUser('Emma Davis')">View</button>
+                                        <button class="btn btn-success btn-sm"
+                                            onclick="showToast('Unsuspended','Emma Davis account reactivated','✅')">Unsuspend</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Exchange Health -->
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Exchange Health</span></div>
+                        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+                            <div
+                                style="text-align:center;padding:10px;background:var(--bg-elevated);border:1px solid rgba(0,255,136,0.2);border-radius:6px">
+                                <div class="text-positive" style="font-size:16px">●</div>
+                                <div style="font-size:12px;font-weight:600;margin-top:4px">Binance</div>
+                                <div style="font-size:10px;color:var(--text-muted)">2ms · Online</div>
+                            </div>
+                            <div
+                                style="text-align:center;padding:10px;background:var(--bg-elevated);border:1px solid rgba(0,255,136,0.2);border-radius:6px">
+                                <div class="text-positive" style="font-size:16px">●</div>
+                                <div style="font-size:12px;font-weight:600;margin-top:4px">Coinbase</div>
+                                <div style="font-size:10px;color:var(--text-muted)">8ms · Online</div>
+                            </div>
+                            <div
+                                style="text-align:center;padding:10px;background:var(--bg-elevated);border:1px solid rgba(0,255,136,0.2);border-radius:6px">
+                                <div class="text-positive" style="font-size:16px">●</div>
+                                <div style="font-size:12px;font-weight:600;margin-top:4px">Kraken</div>
+                                <div style="font-size:10px;color:var(--text-muted)">12ms · Online</div>
+                            </div>
+                            <div
+                                style="text-align:center;padding:10px;background:var(--bg-elevated);border:1px solid rgba(255,215,0,0.2);border-radius:6px">
+                                <div class="text-neutral" style="font-size:16px">●</div>
+                                <div style="font-size:12px;font-weight:600;margin-top:4px">OKX</div>
+                                <div style="font-size:10px;color:var(--text-muted)">45ms · Degraded</div>
+                            </div>
+                            <div
+                                style="text-align:center;padding:10px;background:var(--bg-elevated);border:1px solid rgba(0,255,136,0.2);border-radius:6px">
+                                <div class="text-positive" style="font-size:16px">●</div>
+                                <div style="font-size:12px;font-weight:600;margin-top:4px">Bybit</div>
+                                <div style="font-size:10px;color:var(--text-muted)">6ms · Online</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        </main>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

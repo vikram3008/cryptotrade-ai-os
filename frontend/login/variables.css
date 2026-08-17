@@ -1,0 +1,105 @@
+/* ══════════════════════════════════════════
+   DESIGN TOKENS  —  Light & Dark
+══════════════════════════════════════════ */
+
+
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-page:        #F2F4F8;
+  --bg-card:        #FFFFFF;
+  --bg-alt:         #ECEEF4;
+  --bg-input:       #F8F9FC;
+  --bg-nav:         rgba(255,255,255,0.88);
+
+
+  /* Text */
+  --text-primary:   #0D0F1A;
+  --text-secondary: #5A5F7A;
+  --text-muted:     #9098B1;
+  --text-on-accent: #FFFFFF;
+
+
+  /* Brand */
+  --accent-start:   #6C63FF;
+  --accent-end:     #4F46E5;
+  --accent:         #6C63FF;
+  --accent-hover:   #5750D9;
+
+
+  /* Feature icon backgrounds */
+  --icon-shield-bg: #EEF0FE;
+  --icon-shield:    #6C63FF;
+  --icon-trend-bg:  #E8F7EF;
+  --icon-trend:     #22C55E;
+  --icon-brain-bg:  #F3EEFF;
+  --icon-brain:     #9B59B6;
+  --icon-builder-bg:#E6FBF0;
+  --icon-builder:   #10B981;
+  --icon-exchange-bg:#FFF5E6;
+  --icon-exchange:  #F59E0B;
+  --icon-alert-bg:  #FEE8E8;
+  --icon-alert:     #EF4444;
+
+
+  /* Borders */
+  --border:         #E2E6F0;
+  --border-focus:   #6C63FF;
+
+
+  /* Shadows */
+  --shadow-card:    0 4px 24px rgba(13,15,26,0.07);
+  --shadow-nav:     0 2px 16px rgba(13,15,26,0.08);
+  --shadow-input:   0 0 0 3px rgba(108,99,255,0.15);
+
+
+  /* Misc */
+  --radius-card:    16px;
+  --radius-btn:     10px;
+  --radius-input:   10px;
+  --transition:     0.22s ease;
+}
+
+
+[data-theme="dark"] {
+  --bg-page:        #0E1018;
+  --bg-card:        #181C28;
+  --bg-alt:         #131620;
+  --bg-input:       #1E2233;
+  --bg-nav:         rgba(14,16,24,0.90);
+
+
+  --text-primary:   #E8EAFF;
+  --text-secondary: #9098B1;
+  --text-muted:     #596180;
+  --text-on-accent: #FFFFFF;
+
+
+  --accent-start:   #7C74FF;
+  --accent-end:     #6058F0;
+  --accent:         #7C74FF;
+  --accent-hover:   #8E87FF;
+
+
+  --icon-shield-bg: #1A1E32;
+  --icon-shield:    #7C74FF;
+  --icon-trend-bg:  #121E18;
+  --icon-trend:     #34D399;
+  --icon-brain-bg:  #1C1628;
+  --icon-brain:     #C084FC;
+  --icon-builder-bg:#0F1E18;
+  --icon-builder:   #34D399;
+  --icon-exchange-bg:#1E1808;
+  --icon-exchange:  #FBBF24;
+  --icon-alert-bg:  #1E0E0E;
+  --icon-alert:     #F87171;
+
+
+  --border:         #252A3E;
+  --border-focus:   #7C74FF;
+
+
+  --shadow-card:    0 4px 32px rgba(0,0,0,0.35);
+  --shadow-nav:     0 2px 20px rgba(0,0,0,0.4);
+  --shadow-input:   0 0 0 3px rgba(124,116,255,0.2);
+}

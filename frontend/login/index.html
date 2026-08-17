@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoTrade AI OS — Trade Smarter. Powered by AI.</title>
+  <link rel="stylesheet" href="./reset.css" />
+  <link rel="stylesheet" href="./variables.css" />
+  <link rel="stylesheet" href="./components.css" />
+  <link rel="stylesheet" href="./layout.css" />
+  <link rel="stylesheet" href="./animations.css" />
+  <link rel="stylesheet" href="./features.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+
+ <!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar" class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#" class="nav-logo" aria-label="Nexus Home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        CryptoTrade AI OS
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links" role="list">
+        <li><button class="nav-link active" data-section="features">Features</button></li>
+        <li><button class="nav-link" data-section="how">How It Works</button></li>
+        <li><button class="nav-link" data-section="pricing">Pricing</button></li>
+        <li><button class="nav-link" data-section="testimonials">Reviews</button></li>
+        <li><button class="nav-link" data-section="faq">FAQ</button></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="sr-only">Toggle dark mode</span>
+        </button>
+        <span id="themeIcon" class="theme-icon" aria-hidden="true">🌙</span>
+        <button class="btn btn-outline btn-sm" id="loginBtn">Sign In</button>
+        <button class="btn btn-primary btn-sm" id="startFreeBtn">Start Free</button>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="nav-link" data-section="features">Features</button>
+  <button class="nav-link" data-section="how">How It Works</button>
+  <button class="nav-link" data-section="pricing">Pricing</button>
+  <button class="nav-link" data-section="testimonials">Reviews</button>
+  <button class="nav-link" data-section="faq">FAQ</button>
+  <div style="margin-top:24px; display:flex; flex-direction:column; gap:12px;">
+    <button class="btn btn-outline" data-action="trial">Sign In</button>
+    <button class="btn btn-primary" data-action="trial">Start Free Trial</button>
+  </div>
+</div>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section class="hero" id="home">
+    <!-- Animated wave background -->
+    <div class="hero-bg" aria-hidden="true">
+      <canvas id="waveCanvas"></canvas>
+    </div>
+
+
+    <div class="hero-inner">
+      <!-- Left: Copy -->
+      <div class="hero-copy" data-animate="fade-up">
+        <span class="eyebrow">AI-Native Crypto Intelligence Platform</span>
+        <h1 class="hero-headline">
+          Trade Smarter<br />
+          <span class="gradient-text">Powered by AI</span>
+        </h1>
+        <p class="hero-desc">
+          Connect exchanges, build strategies, backtest ideas,
+          paper trade and monitor markets with the power of artificial intelligence.
+        </p>
+
+
+        <!-- Feature cards -->
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-icon shield">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h4>Secure &amp; Reliable</h4>
+              <p>Bank-level security to keep your data and funds safe.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon trend">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 6-8 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h4>Paper Trading</h4>
+              <p>Practice strategies with virtual funds in real market conditions.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon brain">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9.5 2C7 2 5 4 5 6.5c0 .5.1 1 .2 1.5C3.9 8.8 3 10.3 3 12c0 2.2 1.5 4 3.5 4.5V18c0 1.1.9 2 2 2h7c1.1 0 2-.9 2-2v-1.5c2-.5 3.5-2.3 3.5-4.5 0-1.7-.9-3.2-2.2-4 .1-.5.2-1 .2-1.5C19 4 17 2 14.5 2c-.9 0-1.8.3-2.5.8-.7-.5-1.6-.8-2.5-.8z" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h4>AI Copilot</h4>
+              <p>Get AI-powered insights and actionable trading ideas.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon builder">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h4>Strategy Builder</h4>
+              <p>Design, backtest and optimize strategies with ease.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <p class="trusted-label">Trusted by traders worldwide</p>
+        <div class="exchange-logos">
+          <span class="exchange-logo">◈ BINANCE</span>
+          <span class="exchange-logo">BYB<sup>i</sup>T</span>
+          <span class="exchange-logo">coinbase</span>
+          <span class="exchange-logo">⬛ OKX</span>
+          <span class="exchange-logo">☷ KUCOIN</span>
+        </div>
+      </div>
+
+
+      <!-- Right: Auth card -->
+      <div class="auth-card" id="authCard" data-animate="fade-up-delay">
+        <!-- Login Form -->
+        <div class="auth-form" id="loginForm">
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">Sign in to continue to CryptoTrade AI OS</p>
+
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <input type="email" id="email" class="form-input" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <input type="password" id="password" class="form-input" placeholder="Enter your password" autocomplete="current-password" />
+              <button class="toggle-password" id="togglePwd" type="button" aria-label="Show/hide password">
+                <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+
+          <div class="form-meta">
+            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+          </div>
+
+
+          <button class="btn-signin" id="signInBtn" type="button">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+
+
+          <div class="divider"><span>or continue with</span></div>
+
+
+          <button class="btn-social google" type="button" id="googleBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Continue with Google
+          </button>
+
+
+          <button class="btn-social paper" type="button" id="paperBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.6"/><path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.6"/><path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.6"/></svg>
+            Continue in Paper Trading Mode
+            <span class="badge">Beta</span>
+          </button>
+
+
+          <p class="auth-switch">
+            Don't have an account?
+            <button class="link-btn" id="showRegister" type="button">Create Account</button>
+          </p>
+        </div>
+
+
+        <!-- Register Form -->
+        <div class="auth-form hidden" id="registerForm">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-subtitle">Join thousands of AI-powered traders</p>
+
+
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <input type="text" id="regName" class="form-input" placeholder="John Doe" autocomplete="name" />
+            </div>
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <span class="field-error" id="regEmailError"></span>
+          </div>
+
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <input type="password" id="regPassword" class="form-input" placeholder="Create a password" autocomplete="new-password" />
+              <button class="toggle-password" id="toggleRegPwd" type="button" aria-label="Show/hide password">
+                <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <div class="password-strength" id="passwordStrength">
+              <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+              <span class="strength-label" id="strengthLabel">—</span>
+            </div>
+            <span class="field-error" id="regPasswordError"></span>
+          </div>
+
+
+          <button class="btn-signin" id="createAccountBtn" type="button">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+
+
+          <div class="divider"><span>or continue with</span></div>
+
+
+          <button class="btn-social google" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Continue with Google
+          </button>
+
+
+          <p class="auth-switch">
+            Already have an account?
+            <button class="link-btn" id="showLogin" type="button">Sign In</button>
+          </p>
+        </div>
+
+
+        <!-- Forgot Password Form -->
+        <div class="auth-form hidden" id="forgotForm">
+          <button class="back-btn" id="backToLogin" type="button">← Back to Sign In</button>
+          <h2 class="auth-title">Reset Password</h2>
+          <p class="auth-subtitle">Enter your email and we'll send you a reset link.</p>
+
+
+          <div class="form-group">
+            <label for="resetEmail">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <input type="email" id="resetEmail" class="form-input" placeholder="you@example.com" />
+            </div>
+            <span class="field-error" id="resetEmailError"></span>
+          </div>
+
+
+          <button class="btn-signin" id="sendResetBtn" type="button">
+            <span class="btn-text">Send Reset Link</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ============================================================
+     STATS TICKER
+     ============================================================ -->
+<div class="stats-section" aria-label="Key statistics">
+  <div class="stats-track">
+    <div class="stat-item">
+      <span class="stat-num">50K+</span>
+      <span class="stat-label">Active Users</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">99.9%</span>
+      <span class="stat-label">Uptime SLA</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">2M+</span>
+      <span class="stat-label">API Calls / Day</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">140+</span>
+      <span class="stat-label">Countries</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">4.9★</span>
+      <span class="stat-label">Average Rating</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">< 1ms</span>
+      <span class="stat-label">Response Time</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">$0</span>
+      <span class="stat-label">To Get Started</span>
+    </div>
+    <div class="stat-divider"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     FEATURES
+     ============================================================ -->
+<section class="section features-section" id="features">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="label">Everything You Need</span>
+      <h2 class="display">Features built for <span class="gradient-text">velocity</span></h2>
+      <p>From deployment pipelines to real-time analytics — Nexus handles the complexity so you can focus on building.</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <div class="card feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Real-Time Analytics</h3>
+        <p>Monitor every metric as it happens. Custom dashboards, live graphs, and instant alerts keep your team in sync with reality.</p>
+        <span class="feature-link" data-action="docs">Learn more →</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>One-Click Deploys</h3>
+        <p>Push to production in seconds. Rollback in one click. Zero-downtime deployments with automatic health checks included.</p>
+        <span class="feature-link" data-action="docs">Learn more →</span>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Team Collaboration</h3>
+        <p>Invite your whole team. Fine-grained permissions, shared environments, real-time comments, and audit logs for every action.</p>
+        <span class="feature-link" data-action="docs">Learn more →</span>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Enterprise Security</h3>
+        <p>SOC 2 Type II certified. End-to-end encryption, SSO, MFA, and IP allowlisting. Your data never leaves your region.</p>
+        <span class="feature-link" data-action="docs">Learn more →</span>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>AI Copilot</h3>
+        <p>Our built-in AI suggests optimizations, detects anomalies, and even writes release notes automatically from your commits.</p>
+        <span class="feature-link" data-action="docs">Learn more →</span>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
+        <h3>Scalable Infrastructure</h3>
+        <p>Auto-scale from 1 to 1 million users without a single config change. Global CDN, edge functions, and managed databases.</p>
+        <span class="feature-link" data-action="docs">Learn more →</span>
+      </div>
+    </div>
+
+    <!-- Feature Spotlight 1 -->
+    <div class="feature-spotlight" data-reveal="left" style="margin-top:80px;">
+      <div class="spotlight-visual">
+        <div style="padding:32px; height:100%; display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:8px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#FF6058;"></div>
+            <div style="width:10px;height:10px;border-radius:50%;background:#FFBE2E;"></div>
+            <div style="width:10px;height:10px;border-radius:50%;background:#29CD42;"></div>
+            <div style="flex:1;height:28px;background:var(--bg-primary);border-radius:6px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex:1;">
+            <div style="width:140px;background:var(--bg-primary);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;">Workspaces</div>
+              <div style="padding:8px;background:var(--accent-light);border-radius:6px;font-size:0.78rem;font-weight:600;color:var(--accent);">📊 Analytics</div>
+              <div style="padding:8px;border-radius:6px;font-size:0.78rem;color:var(--text-secondary);">🚀 Deploys</div>
+              <div style="padding:8px;border-radius:6px;font-size:0.78rem;color:var(--text-secondary);">👥 Team</div>
+              <div style="padding:8px;border-radius:6px;font-size:0.78rem;color:var(--text-secondary);">🔐 Security</div>
+              <div style="padding:8px;border-radius:6px;font-size:0.78rem;color:var(--text-secondary);">⚙️ Settings</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+              <div style="background:var(--bg-primary);border-radius:var(--radius-md);padding:16px;">
+                <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:8px;">ACTIVE USERS (30d)</div>
+                <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">48,291</div>
+                <div style="font-size:0.72rem;color:var(--accent2);">↑ 18.4% from last month</div>
+              </div>
+              <div style="flex:1;background:var(--bg-primary);border-radius:var(--radius-md);padding:16px;display:flex;align-items:flex-end;gap:4px;">
+                <div style="flex:1;height:30%;background:var(--gradient);border-radius:3px 3px 0 0;opacity:0.6;"></div>
+                <div style="flex:1;height:50%;background:var(--gradient);border-radius:3px 3px 0 0;opacity:0.7;"></div>
+                <div style="flex:1;height:40%;background:var(--gradient);border-radius:3px 3px 0 0;opacity:0.75;"></div>
+                <div style="flex:1;height:70%;background:var(--gradient);border-radius:3px 3px 0 0;opacity:0.8;"></div>
+                <div style="flex:1;height:60%;background:var(--gradient);border-radius:3px 3px 0 0;opacity:0.85;"></div>
+                <div style="flex:1;height:85%;background:var(--gradient);border-radius:3px 3px 0 0;opacity:0.9;"></div>
+                <div style="flex:1;height:100%;background:var(--gradient);border-radius:3px 3px 0 0;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spotlight-content">
+        <span class="label">Analytics Dashboard</span>
+        <h2 class="display" style="margin:12px 0 16px;">Insights that <span class="gradient-text">drive decisions</span></h2>
+        <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:8px;">Stop guessing. Nexus surfaces the metrics that matter — automatically. Our AI-powered dashboard learns your product and highlights anomalies before they become problems.</p>
+        <div class="spotlight-list">
+          <div class="spotlight-item">
+            <div class="spotlight-item-icon">📈</div>
+            <div><h4>Predictive Alerts</h4><p>Get notified of spikes before your users feel them.</p></div>
+          </div>
+          <div class="spotlight-item">
+            <div class="spotlight-item-icon">🎯</div>
+            <div><h4>Custom Funnels</h4><p>Track any user journey with drag-and-drop funnel builder.</p></div>
+          </div>
+          <div class="spotlight-item">
+            <div class="spotlight-item-icon">📤</div>
+            <div><h4>One-Click Export</h4><p>Export to CSV, PDF, or pipe to BigQuery, Snowflake, S3.</p></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:32px;" data-action="trial">Try Analytics Free →</button>
+      </div>
+    </div>
+
+    <!-- Feature Spotlight 2 -->
+    <div class="feature-spotlight reverse" data-reveal="right" style="margin-top:80px;">
+      <div class="spotlight-visual">
+        <div style="padding:28px;height:100%;display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;">CI/CD Pipeline</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-primary);border-radius:var(--radius-sm);">
+              <div style="width:28px;height:28px;border-radius:50%;background:#29CD42;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.7rem;font-weight:700;">✓</div>
+              <div style="flex:1;"><div style="font-size:0.8rem;font-weight:600;">Build</div><div style="font-size:0.7rem;color:var(--text-muted);">2m 14s</div></div>
+              <div style="font-size:0.7rem;color:var(--accent2);font-weight:600;">Passed</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-primary);border-radius:var(--radius-sm);">
+              <div style="width:28px;height:28px;border-radius:50%;background:#29CD42;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.7rem;font-weight:700;">✓</div>
+              <div style="flex:1;"><div style="font-size:0.8rem;font-weight:600;">Test Suite</div><div style="font-size:0.7rem;color:var(--text-muted);">342 tests</div></div>
+              <div style="font-size:0.7rem;color:var(--accent2);font-weight:600;">100%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-primary);border-radius:var(--radius-sm);">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.7rem;font-weight:700;">↻</div>
+              <div style="flex:1;"><div style="font-size:0.8rem;font-weight:600;">Deploy to Prod</div><div style="font-size:0.7rem;color:var(--text-muted);">In progress...</div></div>
+              <div style="width:60px;height:5px;background:var(--bg-secondary);border-radius:3px;overflow:hidden;"><div style="width:75%;height:100%;background:var(--gradient);border-radius:3px;"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-primary);border-radius:var(--radius-sm);opacity:0.4;">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--border-subtle);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.7rem;">○</div>
+              <div style="flex:1;"><div style="font-size:0.8rem;font-weight:600;">Smoke Tests</div><div style="font-size:0.7rem;color:var(--text-muted);">Waiting</div></div>
+            </div>
+          </div>
+          <div style="padding:14px;background:var(--accent-light);border-radius:var(--radius-sm);border-left:3px solid var(--accent);">
+            <div style="font-size:0.75rem;color:var(--accent);font-weight:700;">⚡ Est. deploy in 43s</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">Zero downtime • Auto rollback enabled</div>
+          </div>
+        </div>
+      </div>
+      <div class="spotlight-content">
+        <span class="label">Deployment Engine</span>
+        <h2 class="display" style="margin:12px 0 16px;">Ship code in <span class="gradient-text">under a minute</span></h2>
+        <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:8px;">From git push to global production in 60 seconds flat. Nexus handles builds, tests, and rollouts automatically — with zero config required for most stacks.</p>
+        <div class="spotlight-list">
+          <div class="spotlight-item">
+            <div class="spotlight-item-icon">🔁</div>
+            <div><h4>Instant Rollbacks</h4><p>One click to revert any release. No downtime, no drama.</p></div>
+          </div>
+          <div class="spotlight-item">
+            <div class="spotlight-item-icon">🌍</div>
+            <div><h4>Edge Deployments</h4><p>Deploy to 40+ global regions simultaneously.</p></div>
+          </div>
+          <div class="spotlight-item">
+            <div class="spotlight-item-icon">🤖</div>
+            <div><h4>Auto-scaling</h4><p>Traffic spikes? Nexus scales before your users notice.</p></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:32px;" data-action="demo">See It In Action →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ═══════════════════════════════════ HOW IT WORKS ═══════════════════════════════════ -->
+  <section class="section section-alt" id="how-it-works">
+    <div class="container">
+      <span class="section-eyebrow">How It Works</span>
+      <h2 class="section-title">Get Trading in <span class="gradient-text">Three Steps</span></h2>
+      <div class="steps-row">
+        <div class="step-card" data-animate="fade-up">
+          <div class="step-number">01</div>
+          <h3>Connect Your Exchange</h3>
+          <p>Link your exchange accounts via read-only API keys. We never touch your withdrawal permissions.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card" data-animate="fade-up">
+          <div class="step-number">02</div>
+          <h3>Build or Import a Strategy</h3>
+          <p>Use the visual builder, write custom scripts, or import from the community marketplace.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card" data-animate="fade-up">
+          <div class="step-number">03</div>
+          <h3>Trade &amp; Monitor</h3>
+          <p>Go live or paper trade while the AI Copilot keeps a watchful eye on every position.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ PRICING ═══════════════════════════════════ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <span class="section-eyebrow">Pricing</span>
+      <h2 class="section-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card" data-animate="fade-up">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$0 <span>/ mo</span></div>
+          <p class="plan-desc">Perfect for beginners exploring crypto trading.</p>
+          <ul class="plan-features">
+            <li>✓ Paper trading (unlimited)</li>
+            <li>✓ 1 exchange connection</li>
+            <li>✓ Basic AI signals</li>
+            <li>✓ Community strategies</li>
+          </ul>
+          <button class="btn-plan outline" type="button">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured" data-animate="fade-up">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">$29 <span>/ mo</span></div>
+          <p class="plan-desc">For active traders who want an edge.</p>
+          <ul class="plan-features">
+            <li>✓ Live trading (unlimited)</li>
+            <li>✓ 5 exchange connections</li>
+            <li>✓ Advanced AI Copilot</li>
+            <li>✓ Strategy backtesting</li>
+            <li>✓ Smart alerts (all channels)</li>
+          </ul>
+          <button class="btn-plan primary" type="button">Start Pro Trial</button>
+        </div>
+        <div class="pricing-card" data-animate="fade-up">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom</div>
+          <p class="plan-desc">For funds, prop desks, and power users.</p>
+          <ul class="plan-features">
+            <li>✓ Everything in Pro</li>
+            <li>✓ Unlimited exchanges</li>
+            <li>✓ Dedicated AI model</li>
+            <li>✓ White-label option</li>
+            <li>✓ Priority support</li>
+          </ul>
+          <button class="btn-plan outline" type="button">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="label">Reviews</span>
+      <h2 class="display">Loved by <span class="gradient-text">50,000+ teams</span></h2>
+      <p>Don't take our word for it. Here's what developers and teams are saying about Nexus.</p>
+    </div>
+  </div>
+
+  <div class="testimonials-track-wrap" data-reveal>
+    <div class="testimonials-track">
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Nexus cut our deployment time from 20 minutes to under 60 seconds. The AI-powered anomaly detection alone saved us from 3 major outages last quarter."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div><div class="testimonial-name">Alex Kim</div><div class="testimonial-role">CTO · Streamline.io</div></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"We evaluated 6 platforms before choosing Nexus. The analytics dashboard is the best we've used — our entire team actually looks forward to Monday metrics reviews now."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SR</div>
+          <div><div class="testimonial-name">Sara Reyes</div><div class="testimonial-role">Head of Product · Loopbase</div></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Migrated from AWS + Vercel + Grafana stack to Nexus. Went from 4 tools to 1, saved $800/month, and our deploy confidence is through the roof."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TN</div>
+          <div><div class="testimonial-name">Tom Nakamura</div><div class="testimonial-role">Staff Engineer · Pixel Labs</div></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"The Starter plan is genuinely incredible. I shipped my SaaS in 3 weeks and the free tier handled my first 1,000 users without a hiccup."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JM</div>
+          <div><div class="testimonial-name">Jess Murphy</div><div class="testimonial-role">Indie Developer</div></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Enterprise support is exceptional. Had a critical issue at 2am and had a Nexus engineer on a call within 8 minutes. That's the kind of partner we needed."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MP</div>
+          <div><div class="testimonial-name">Marcus Patel</div><div class="testimonial-role">VP Engineering · FinOps Co</div></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"The auto-scaling during our Black Friday sale was flawless. Traffic spiked 40x and Nexus handled every request. Zero downtime, zero drama."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LC</div>
+          <div><div class="testimonial-name">Lisa Chen</div><div class="testimonial-role">Platform Lead · Shopify Partner</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-sidebar" data-reveal="left">
+        <span class="label">FAQ</span>
+        <h2 class="display">Questions <span class="gradient-text">answered</span></h2>
+        <p>Can't find what you're looking for? Our support team responds in under 2 hours.</p>
+        <button class="btn btn-primary" data-action="contact">Contact Support</button>
+      </div>
+
+      <div class="faq-list" data-reveal="right">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is Nexus really free to start?
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">Yes, completely. The Starter plan is free forever with no credit card required. You get 3 projects, 100 deployments per month, and 1 GB of storage. Upgrade only when you need more.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How does the 30-day money-back guarantee work?
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">If you upgrade to Pro or Enterprise and aren't happy for any reason within 30 days, we'll refund 100% of your payment. Just email us — no forms, no back-and-forth, no questions.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I migrate from my existing platform?
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">Absolutely. We have migration guides for Vercel, Netlify, Heroku, Railway, Render, and AWS Amplify. Pro and Enterprise customers get a dedicated migration engineer to help move everything with zero downtime.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What frameworks and languages does Nexus support?
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">Nexus supports any language and framework that runs in a container — Next.js, Remix, SvelteKit, Astro, Django, FastAPI, Rails, Laravel, Go, Rust, and more. If it builds with Docker, it runs on Nexus.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Where is my data stored? Is it GDPR compliant?
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">Nexus is fully GDPR, SOC 2 Type II, and HIPAA compliant. You choose your data region (US, EU, or APAC). Data is encrypted at rest and in transit. Enterprise plans support customer-managed encryption keys.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Do you offer discounts for startups or non-profits?
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">Yes. We offer 50% off Pro for Y Combinator, Techstars, and other accelerator alumni. Non-profits get 70% off any plan. Email our team with verification to apply.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:4px;">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" width="20" height="20">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          Nexus
+        </a>
+        <p>The all-in-one developer platform for teams who value speed, reliability, and simplicity. Build faster. Ship smarter.</p>
+        <div class="footer-social">
+          <a class="social-link" href="#" aria-label="Twitter">𝕏</a>
+          <a class="social-link" href="#" aria-label="GitHub">⌥</a>
+          <a class="social-link" href="#" aria-label="LinkedIn">in</a>
+          <a class="social-link" href="#" aria-label="Discord">🎮</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how">How It Works</a>
+          <a href="#" data-action="docs">Documentation</a>
+          <a href="#">Changelog</a>
+          <a href="#">Roadmap</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#contact">Contact</a>
+          <a href="#">Press Kit</a>
+          <a href="#">Partners</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Security</a>
+          <a href="#">GDPR</a>
+          <a href="#">SLA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Nexus Inc. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Status</a>
+        <a href="#">System Health</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast"></div>
+
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <button id="modalClose" class="modal-close">✕</button>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+  <script src="./theme.js"></script>
+  <script src="./waves.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./scroll.js"></script>
+  <script src="./ui.js"></script>
+  <script src="./features.js"></script>
+  <!-- <script src="./main.js"></script> -->
+</body>
+</html>
